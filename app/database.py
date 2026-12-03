@@ -29,11 +29,11 @@ def initialize_database():
     with get_connection() as connection:
         connection.execute(
             """
-            CREATE TABLE IF NOT EXISTS productos (
+            CREATE TABLE IF NOT EXISTS items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nombre TEXT NOT NULL,
                 descripcion TEXT,
-                precio REAL NOT NULL
+                categoria REAL NOT NULL
             )
             """
         )
@@ -74,6 +74,24 @@ def update_item(item_id: int, nombre: str, descripcion: str, categoria: str):
 
         return connection.execute(
             "SELECT * FROM items WHERE id = ?", (item_id,)
+        ).fetchone()
+
+def select_all_items():
+    """Devuelve todos los videojuegos almacenados."""
+
+    with get_connection() as connection:
+        return connection.execute(
+            "SELECT * FROM items"
+        ).fetchall()
+
+
+def select_item_by_id(item_id: int):
+    """Devuelve un videojuego por su ID."""
+
+    with get_connection() as connection:
+        return connection.execute(
+            "SELECT * FROM items WHERE id = ?",
+            (item_id,)
         ).fetchone()
 
 def delete_item(item_id: int) -> bool:

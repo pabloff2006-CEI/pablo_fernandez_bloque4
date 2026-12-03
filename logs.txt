@@ -1,3 +1,265 @@
 2026-12-03 14:00:01 | INFO | catalogo_api | API iniciada correctamente. BD lista
 2026-12-03 14:00:07 | INFO | catalogo_api | API detenida
 2026-12-03 14:00:13 | INFO | catalogo_api | API iniciada correctamente. BD lista
+2026-12-03 14:07:48 | ERROR | catalogo_api | Error interno no controlado | método=POST | ruta=/items
+Traceback (most recent call last):
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\main.py", line 77, in create_catalog_item
+    item = create_item(item_data)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\app\logic.py", line 18, in create_item
+    record = database.insert_item(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\app\database.py", line 46, in insert_item
+    cursor = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: items
+2026-12-03 14:12:44 | INFO | catalogo_api | API detenida
+2026-12-03 14:12:45 | INFO | catalogo_api | API iniciada correctamente. BD lista
+2026-12-03 14:13:01 | ERROR | catalogo_api | Error interno no controlado | método=POST | ruta=/items
+Traceback (most recent call last):
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\main.py", line 77, in create_catalog_item
+    item = create_item(item_data)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\app\logic.py", line 18, in create_item
+    record = database.insert_item(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\app\database.py", line 46, in insert_item
+    cursor = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table items has no column named categoria
+2026-12-03 14:14:17 | INFO | catalogo_api | API detenida
+2026-12-03 14:14:19 | INFO | catalogo_api | API iniciada correctamente. BD lista
+2026-12-03 14:14:33 | ERROR | catalogo_api | Error interno no controlado | método=POST | ruta=/items
+Traceback (most recent call last):
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\main.py", line 77, in create_catalog_item
+    item = create_item(item_data)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\app\logic.py", line 18, in create_item
+    record = database.insert_item(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\app\database.py", line 46, in insert_item
+    cursor = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table items has no column named categoria
+2026-12-03 14:14:57 | INFO | catalogo_api | API detenida
+2026-12-03 14:15:01 | INFO | catalogo_api | API iniciada correctamente. BD lista
+2026-12-03 14:15:17 | INFO | catalogo_api | Elemento creado | id=1 | nombre=No se que poner
+2026-12-03 14:16:22 | INFO | catalogo_api | Elemento actualizado | id=1 | nombre=No se que PONER
+2026-12-03 14:16:51 | ERROR | catalogo_api | Error interno no controlado | método=GET | ruta=/items/1
+Traceback (most recent call last):
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\main.py", line 93, in read_catalog_item
+    item = get_item(item_id)
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pablo\Desktop\CEI\pablo_fernandez_bloque4\app\logic.py", line 30, in get_item
+    record = database.select_item_by_id(item_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'app.database' has no attribute 'select_item_by_id'
+2026-12-03 14:19:07 | INFO | catalogo_api | API detenida
