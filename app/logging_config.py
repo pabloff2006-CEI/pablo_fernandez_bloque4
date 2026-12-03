@@ -29,4 +29,4 @@ def configure_logging() -> logging.Logger:
 
     return logger
 
-logger = configure_logging
+logger = configure_logging()
